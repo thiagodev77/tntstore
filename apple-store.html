@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppleHub — Sua loja Apple no Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: #ffffff12;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --gold: #f59e0b;
+    --green: #22c55e;
+    --text: #f0f0f5;
+    --muted: #888897;
+    --card-bg: #141420;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: #050508;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .topbar span { color: var(--accent2); font-weight: 600; }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo span { color: var(--accent2); }
+
+  .search-bar {
+    flex: 1;
+    display: flex;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .search-bar:focus-within { border-color: var(--accent); }
+  .search-bar input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 10px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+  }
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-btn {
+    padding: 10px 20px;
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .search-btn:hover { background: #2563eb; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cart-btn {
+    position: relative;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cart-btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .cart-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .login-btn {
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .login-btn:hover { opacity: 0.85; }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-item {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── HERO BANNER ─── */
+  .hero {
+    max-width: 1280px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 16px;
+  }
+  .hero-main {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-radius: var(--radius);
+    border: 1px solid #3730a330;
+    padding: 48px 48px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 280px;
+  }
+  .hero-main::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #3b82f620 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-main::after {
+    content: '🍎';
+    position: absolute;
+    right: 48px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #3b82f620;
+    border: 1px solid #3b82f640;
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    width: fit-content;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+  .hero-title em { font-style: normal; color: var(--accent2); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+    max-width: 420px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    padding: 13px 24px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+  .hero-price-badge {
+    background: #22c55e20;
+    border: 1px solid #22c55e30;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 100px;
+  }
+
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mini-banner {
+    flex: 1;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .mini-banner:hover { border-color: #ffffff25; }
+  .mini-banner.b1 {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+  }
+  .mini-banner.b2 {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  }
+  .mini-banner-emoji {
+    position: absolute;
+    top: 16px; right: 20px;
+    font-size: 44px;
+    opacity: 0.4;
+  }
+  .mini-banner-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .mini-banner-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .mini-banner-price { font-size: 13px; color: var(--accent2); font-weight: 600; }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .trust-item span:first-child { font-size: 18px; }
+  .trust-item strong { color: var(--text); font-weight: 600; }
+
+  /* ─── SECTION ─── */
+  .section {
+    max-width: 1280px;
+    margin: 36px auto;
+    padding: 0 20px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-line {
+    width: 4px; height: 22px;
+    background: linear-gradient(180deg, var(--accent), #818cf8);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .see-all {
+    font-size: 13px;
+    color: var(--accent2);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s;
+  }
+  .see-all:hover { gap: 8px; }
+
+  /* ─── CATEGORIES ─── */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+  }
+  .cat-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .cat-card:hover {
+    border-color: var(--accent);
+    background: #141428;
+    transform: translateY(-2px);
+  }
+  .cat-icon { font-size: 32px; display: block; margin-bottom: 8px; }
+  .cat-name { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .cat-card:hover .cat-name { color: var(--text); }
+
+  /* ─── PRODUCT GRID ─── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    border-color: #ffffff20;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px #00000060;
+  }
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    z-index: 2;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .badge-new { background: var(--accent); color: #fff; }
+  .badge-sale { background: #dc2626; color: #fff; }
+  .badge-hot { background: var(--gold); color: #000; }
+  .badge-best { background: var(--green); color: #000; }
+
+  .product-img {
+    background: linear-gradient(135deg, #1a1a2e, #1e1e30);
+    padding: 32px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    min-height: 180px;
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-img { transform: scale(1.05); }
+
+  .product-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .product-brand {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+  }
+  .product-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .product-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .stars { color: var(--gold); letter-spacing: 1px; }
+  .reviews { color: var(--muted); }
+
+  .product-pricing { margin-top: auto; }
+  .old-price {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .price {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 2px 0;
+  }
+  .price sup { font-size: 13px; font-weight: 600; }
+  .installments { font-size: 12px; color: var(--green); font-weight: 500; }
+  .product-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .add-cart {
+    flex: 1;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .add-cart:hover { background: #2563eb; }
+  .wish-btn {
+    width: 38px; height: 38px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+  .wish-btn:hover { border-color: #ef4444; }
+  .free-ship {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* ─── PROMO BANNER ─── */
+  .promo-banner {
+    background: linear-gradient(135deg, #1e3a5f, #1e1b4b);
+    border: 1px solid #3b82f620;
+    border-radius: var(--radius);
+    padding: 36px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .promo-banner::after {
+    content: '⚡';
+    position: absolute;
+    right: 180px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .promo-tag {
+    background: var(--gold);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 10px;
+  }
+  .promo-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .promo-sub { color: var(--muted); font-size: 14px; }
+  .countdown {
+    display: flex;
+    gap: 12px;
+  }
+  .count-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 64px;
+  }
+  .count-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent2);
+    display: block;
+    line-height: 1;
+  }
+  .count-label {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ─── FEATURED ROW ─── */
+  .featured-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 16px;
+  }
+  .featured-main {
+    background: linear-gradient(135deg, #0d1117, #161b22);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .featured-main:hover { border-color: #ffffff20; }
+  .featured-main-emoji {
+    position: absolute;
+    right: 30px; bottom: 30px;
+    font-size: 120px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .featured-main .product-brand { font-size: 12px; margin-bottom: 8px; }
+  .featured-main .product-name { font-size: 22px; font-family: 'Syne', sans-serif; font-weight: 700; max-width: 280px; line-height: 1.2; }
+  .featured-main .price { font-size: 32px; }
+  .featured-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .spec-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding: 48px 0 24px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-brand { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+  .footer-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .footer-badges { display: flex; gap: 8px; }
+  .footer-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ─── CART TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--green);
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 8px 24px #22c55e30;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ─── PILL FILTERS ─── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-pill {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-pill:hover, .filter-pill.active {
+    border-color: var(--accent);
+    color: var(--accent2);
+    background: #3b82f610;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .product-card { animation: fadeUp 0.5s ease both; }
+  .product-card:nth-child(1) { animation-delay: 0.05s; }
+  .product-card:nth-child(2) { animation-delay: 0.1s; }
+  .product-card:nth-child(3) { animation-delay: 0.15s; }
+  .product-card:nth-child(4) { animation-delay: 0.2s; }
+  .product-card:nth-child(5) { animation-delay: 0.25s; }
+  .product-card:nth-child(6) { animation-delay: 0.3s; }
+  .product-card:nth-child(7) { animation-delay: 0.35s; }
+  .product-card:nth-child(8) { animation-delay: 0.4s; }
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-side { flex-direction: row; }
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .categories { grid-template-columns: repeat(4, 1fr); }
+    .featured-row { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero-title { font-size: 28px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .categories { grid-template-columns: repeat(4, 1fr); }
+    .featured-row { grid-template-columns: 1fr; }
+    .trust-inner { gap: 20px; }
+    .promo-banner { grid-template-columns: 1fr; }
+    .header-inner { flex-wrap: wrap; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🚚 Frete grátis em pedidos acima de <span>R$299</span> · Parcele em até <span>12x sem juros</span> · Produtos 100% originais Apple
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🍎</div>
+      Apple<span>Store</span>
+    </a>
+    <div class="search-bar">
+      <input type="text" placeholder="iPhone 16, MacBook Air, AirPods...">
+      <button class="search-btn">🔍 Buscar</button>
+    </div>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Carrinho
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="login-btn">Entrar</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-item active">🏠 Início</div>
+    <div class="nav-item">📱 iPhone</div>
+    <div class="nav-item">💻 Mac</div>
+    <div class="nav-item">⌚ Apple Watch</div>
+    <div class="nav-item">🎧 AirPods</div>
+    <div class="nav-item">📦 Acessórios</div>
+    <div class="nav-item">🔋 Carregadores</div>
+    <div class="nav-item">🛡️ Cases & Proteção</div>
+    <div class="nav-item">🔥 Ofertas</div>
+    <div class="nav-item">✅ Seminovos</div>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="hero">
+  <div class="hero-main">
+    <div>
+      <div class="hero-tag">✨ Novo · Lançamento</div>
+      <h1 class="hero-title">iPhone 17 Pro Max<br><em>chegou no Brasil</em></h1>
+      <p class="hero-sub">Chip A18 Pro, câmera 48MP, Action Button e a nova câmera Controls. O iPhone mais poderoso da história.</p>
+      <div class="hero-cta">
+        <button class="btn-primary">Ver modelos →</button>
+        <span class="hero-price-badge">A partir de R$7.499</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="mini-banner b1">
+      <div class="mini-banner-emoji">💻</div>
+      <div class="mini-banner-tag">MacBook Air</div>
+      <div class="mini-banner-title">Chip M3</div>
+      <div class="mini-banner-price">A partir de R$8.999</div>
+    </div>
+    <div class="mini-banner b2">
+      <div class="mini-banner-emoji">🎧</div>
+      <div class="mini-banner-tag">AirPods Pro 2</div>
+      <div class="mini-banner-title">Com USB-C</div>
+      <div class="mini-banner-price">R$2.199 · 12x s/ juros</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>✅</span><div><strong>Produto Original</strong> Apple certificado</div></div>
+    <div class="trust-item"><span>🚚</span><div><strong>Frete Grátis</strong> acima de R$299</div></div>
+    <div class="trust-item"><span>💳</span><div><strong>12x sem juros</strong> em todos os produtos</div></div>
+    <div class="trust-item"><span>🔄</span><div><strong>Troca em 30 dias</strong> sem perguntas</div></div>
+    <div class="trust-item"><span>🔒</span><div><strong>Pagamento seguro</strong> SSL certificado</div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title"><div class="section-line"></div> Categorias</h2>
+  </div>
+  <div class="categories">
+    <a class="cat-card" href="#">
+      <span class="cat-icon">📱</span>
+      <span class="cat-name">iPhone</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">💻</span>
+      <span class="cat-name">MacBook</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">⌚</span>
+      <span class="cat-name">Apple Watch</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">🎧</span>
+      <span class="cat-name">AirPods</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">📺</span>
+      <span class="cat-name">iPad</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">🔋</span>
+      <span class="cat-name">Carregadores</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">🛡️</span>
+      <span class="cat-name">Cases</span>
+    </a>
+  </div>
+</div>
+
+<!-- PRODUCTS - DESTAQUES -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title"><div class="section-line"></div> 🔥 Mais Vendidos</h2>
+    <span class="see-all">Ver tudo →</span>
+  </div>
+  <div class="filters">
+    <button class="filter-pill active">Todos</button>
+    <button class="filter-pill">iPhone</button>
+    <button class="filter-pill">MacBook</button>
+    <button class="filter-pill">AirPods</button>
+    <button class="filter-pill">Apple Watch</button>
+    <button class="filter-pill">Acessórios</button>
+  </div>
+  <div class="product-grid">
+    <!-- Card 1 -->
+    <div class="product-card">
+      <span class="product-badge badge-new">Novo</span>
+      <div class="product-img">📱</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">iPhone 16 Pro 256GB Titânio Natural</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(412)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$9.499</div>
+          <div class="price"><sup>R$</sup>7.999</div>
+          <div class="installments">12x de R$666,58 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <span class="product-badge badge-hot">🔥 Hot</span>
+      <div class="product-img">💻</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">MacBook Air 13" M3 8GB 256GB Midnight</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(287)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$10.999</div>
+          <div class="price"><sup>R$</sup>8.999</div>
+          <div class="installments">12x de R$749,91 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <span class="product-badge badge-sale">-18%</span>
+      <div class="product-img">🎧</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">AirPods Pro 2ª Geração USB-C Branco</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(831)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$2.699</div>
+          <div class="price"><sup>R$</sup>2.199</div>
+          <div class="installments">12x de R$183,25 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <span class="product-badge badge-best">Top</span>
+      <div class="product-img">⌚</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">Apple Watch Series 10 GPS 46mm</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(195)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$4.299</div>
+          <div class="price"><sup>R$</sup>3.799</div>
+          <div class="installments">12x de R$316,58 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <span class="product-badge badge-sale">-12%</span>
+      <div class="product-img">📱</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">iPhone 15 128GB Preto · Seminovo</span>
+        <div class="product-stars"><span class="stars">★★★★☆</span><span class="reviews">(204)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$5.999</div>
+          <div class="price"><sup>R$</sup>4.799</div>
+          <div class="installments">12x de R$399,91 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card">
+      <div class="product-img">🔋</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">Carregador MagSafe 15W iPhone 12 ao 16</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(1.2k)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$399</div>
+          <div class="price"><sup>R$</sup>319</div>
+          <div class="installments">3x de R$106,33 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card">
+      <span class="product-badge badge-new">Novo</span>
+      <div class="product-img">📺</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">iPad Air M2 11" Wi-Fi 128GB Starlight</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(78)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$6.499</div>
+          <div class="price"><sup>R$</sup>5.799</div>
+          <div class="installments">12x de R$483,25 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card">
+      <div class="product-img">🛡️</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">Apple MagSafe iPhone 16 Case Silicone Preto</span>
+        <div class="product-stars"><span class="stars">★★★★☆</span><span class="reviews">(349)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$459</div>
+          <div class="price"><sup>R$</sup>379</div>
+          <div class="installments">3x de R$126,33 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="section">
+  <div class="promo-banner">
+    <div>
+      <div class="promo-tag">⚡ Oferta relâmpago · Termina hoje</div>
+      <h2 class="promo-title">MacBook Pro M4<br>com desconto exclusivo</h2>
+      <p class="promo-sub">Chip M4 Pro, até 24GB RAM · Tela Liquid Retina XDR · Melhor notebook do mercado</p>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:16px;">
+      <div class="countdown" id="countdown">
+        <div class="count-block"><span class="count-num" id="h">04</span><span class="count-label">Horas</span></div>
+        <div class="count-block"><span class="count-num" id="m">32</span><span class="count-label">Min</span></div>
+        <div class="count-block"><span class="count-num" id="s">17</span><span class="count-label">Seg</span></div>
+      </div>
+      <button class="btn-primary" style="font-size:15px; padding:14px 28px;">Ver oferta · R$13.999 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title"><div class="section-line"></div> Destaques da Semana</h2>
+    <span class="see-all">Ver tudo →</span>
+  </div>
+  <div class="featured-row">
+    <div class="featured-main">
+      <div class="featured-main-emoji">💻</div>
+      <div>
+        <div class="product-brand" style="font-size:12px; margin-bottom:6px;">Apple · Lançamento 2025</div>
+        <div class="product-name">MacBook Pro 14"<br>Chip M4 Pro</div>
+        <div class="featured-specs">
+          <span class="spec-chip">M4 Pro 12-core</span>
+          <span class="spec-chip">18GB RAM</span>
+          <span class="spec-chip">512GB SSD</span>
+          <span class="spec-chip">Liquid Retina XDR</span>
+        </div>
+      </div>
+      <div>
+        <div class="old-price">R$17.999</div>
+        <div class="price" style="font-size:32px;"><sup>R$</sup>13.999</div>
+        <div class="installments" style="font-size:13px; margin:6px 0 16px;">12x de R$1.166,58 sem juros</div>
+        <button class="btn-primary">Comprar agora →</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="animation: none;">
+      <span class="product-badge badge-hot">🎁 Kit</span>
+      <div class="product-img" style="font-size:56px;">⌨️</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">Magic Keyboard Touch ID + Magic Mouse · Preto</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(156)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$1.699</div>
+          <div class="price"><sup>R$</sup>1.399</div>
+          <div class="installments">6x de R$233,16 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="animation: none;">
+      <span class="product-badge badge-new">Novo</span>
+      <div class="product-img" style="font-size:56px;">✏️</div>
+      <div class="product-body">
+        <span class="product-brand">Apple</span>
+        <span class="product-name">Apple Pencil Pro para iPad Air e iPad Pro</span>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(93)</span></div>
+        <div class="product-pricing">
+          <div class="old-price">R$999</div>
+          <div class="price"><sup>R$</sup>799</div>
+          <div class="installments">3x de R$266,33 sem juros</div>
+        </div>
+      </div>
+      <div class="product-footer">
+        <span class="free-ship">✅ Frete grátis</span>
+        <button class="wish-btn">♡</button>
+        <button class="add-cart" onclick="addToCart(this)">+ Carrinho</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🍎 AppleHub</div>
+      <p class="footer-desc">Sua loja especializada em produtos Apple no Brasil. Todos os produtos são originais, com garantia de 1 ano e nota fiscal.</p>
+      <div class="footer-badges">
+        <span class="footer-badge">✅ Loja Oficial</span>
+        <span class="footer-badge">🔒 SSL Seguro</span>
+        <span class="footer-badge">📜 CNPJ: 00.000.000/0001-00</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Produtos</h4>
+      <a href="#">iPhone</a>
+      <a href="#">MacBook</a>
+      <a href="#">Apple Watch</a>
+      <a href="#">AirPods</a>
+      <a href="#">iPad</a>
+      <a href="#">Acessórios</a>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <a href="#">Meu Pedido</a>
+      <a href="#">Trocas e Devoluções</a>
+      <a href="#">Garantia</a>
+      <a href="#">Fale Conosco</a>
+      <a href="#">WhatsApp</a>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre</h4>
+      <a href="#">Quem Somos</a>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+      <a href="#">Trabalhe Conosco</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AppleHub · Todos os direitos reservados</span>
+    <span>💳 Pix · Cartão · Boleto · Parcelamento</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Produto adicionado ao carrinho!</div>
+
+<script>
+  // ─── FILTER PILLS ───
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // ─── NAV ITEMS ───
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // ─── ADD TO CART ───
+  let cartCount = 0;
+  function addToCart(btn) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+    btn.textContent = '✅ Adicionado';
+    btn.style.background = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = '+ Carrinho';
+      btn.style.background = '';
+    }, 1500);
+  }
+
+  // ─── COUNTDOWN ───
+  let h = 4, m = 32, s = 17;
+  setInterval(() => {
+    s--;
+    if (s < 0) { s = 59; m--; }
+    if (m < 0) { m = 59; h--; }
+    if (h < 0) { h = 0; m = 0; s = 0; }
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+  }, 1000);
+
+  // ─── WISH BUTTONS ───
+  document.querySelectorAll('.wish-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#ef4444' : '';
+      btn.style.borderColor = btn.textContent === '♥' ? '#ef4444' : '';
+    });
+  });
+</script>
+</body>
+</html>
